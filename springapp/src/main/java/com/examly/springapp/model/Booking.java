@@ -120,8 +120,6 @@ private User user;
 @JoinColumn(name = "slot_id", nullable = false)
 @JsonBackReference(value = "slot-bookings")
 private ParkingSlot slot;
-
-
 private String vehicleNumber;
 private LocalDateTime startTime;
 private LocalDateTime endTime;

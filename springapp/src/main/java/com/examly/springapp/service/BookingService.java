@@ -83,30 +83,7 @@ private UserRepository userRepo;
         return bookingRepo.findAll();
     }
 }*/
-package com.examly.springapp.service;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-
-import com.examly.springapp.model.Booking;
-import com.examly.springapp.model.ParkingSlot;
-import com.examly.springapp.model.User;
-import com.examly.springapp.repository.BookingRepository;
-import com.examly.springapp.repository.ParkingSlotRepository;
-import com.examly.springapp.repository.UserRepository;
-@Service
-public class BookingService {
-    @Autowired
-    private BookingRepository bookingRepo;
-@Autowired
-private UserRepository userRepo;
-@Autowired
-private ParkingSlotRepository slotRepository;
 
   
 /*public Booking createBooking(Long userId, Booking booking) {
@@ -175,8 +152,33 @@ private ParkingSlotRepository slotRepository;
 
     return bookingRepo.save(booking);
 }*/
+package com.examly.springapp.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.examly.springapp.model.Booking;
+import com.examly.springapp.model.ParkingSlot;
+import com.examly.springapp.model.User;
+import com.examly.springapp.repository.BookingRepository;
+import com.examly.springapp.repository.ParkingSlotRepository;
+import com.examly.springapp.repository.UserRepository;
+@Service
+public class BookingService {
+    @Autowired
+    private BookingRepository bookingRepo;
+@Autowired
+private UserRepository userRepo;
+@Autowired
+private ParkingSlotRepository slotRepository;
 public Booking createBooking(Long userId, Long slotId, Booking booking) {
-        // Check user exists
+        
+        
         User user = userRepo.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found with ID: " + userId));
 

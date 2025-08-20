@@ -102,15 +102,7 @@ public class ParkingSlotService {
         throw new RuntimeException("Parking slot not found with ID: " + id);
     }*/
 
-    // ✅ Delete method if you need it
-    public String deleteSlot(Long id) {
-        if (repo.existsById(id)) {
-            repo.deleteById(id);
-            return "Slot with ID " + id + " deleted successfully.";
-        } else {
-            return "Slot with ID " + id + " not found.";
-        }
-    }
+   
 
     // ✅ Optional: get slots by facility
     public List<ParkingSlot> getSlotsByFacility(Long facilityId) {
