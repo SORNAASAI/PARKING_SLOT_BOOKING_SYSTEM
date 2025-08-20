@@ -1,4 +1,4 @@
-package com.examly.springapp.model;
+/*package com.examly.springapp.model;
 
 import java.util.List;
 
@@ -99,4 +99,104 @@ private Facility facility;
         this.facility = facility;
     }
     
+}*/
+/*package com.examly.springapp.model;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+public class ParkingSlot {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String slotNumber;
+    private String slotType;
+    private String location;
+    private boolean available = true;
+    private BigDecimal hourlyRate; // <-- New field
+
+    @ManyToOne
+    @JoinColumn(name = "facility_id")
+    @JsonBackReference
+    private Facility facility;
+
+    public ParkingSlot() {}
+
+    // Getters & Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getSlotNumber() { return slotNumber; }
+    public void setSlotNumber(String slotNumber) { this.slotNumber = slotNumber; }
+
+    public String getSlotType() { return slotType; }
+    public void setSlotType(String slotType) { this.slotType = slotType; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
+
+    public BigDecimal getHourlyRate() { return hourlyRate; }
+    public void setHourlyRate(BigDecimal hourlyRate) { this.hourlyRate = hourlyRate; }
+
+    public Facility getFacility() { return facility; }
+    public void setFacility(Facility facility) { this.facility = facility; }
+}
+*/
+package com.examly.springapp.model;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity // 👈 match your actual table name
+public class ParkingSlot {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "slot_id")   // 👈 important: match DB column
+    private Long id;
+
+    private String slotNumber;
+    private String slotType;
+    private String location;
+    private boolean available = true;
+    private BigDecimal hourlyRate;
+
+    @ManyToOne
+    @JoinColumn(name = "facility_id",nullable = false)
+    @JsonBackReference
+   //@JsonIgnoreProperties("slots") 
+    private Facility facility;
+
+    public ParkingSlot() {}
+
+    // Getters & Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getSlotNumber() { return slotNumber; }
+    public void setSlotNumber(String slotNumber) { this.slotNumber = slotNumber; }
+
+    public String getSlotType() { return slotType; }
+    public void setSlotType(String slotType) { this.slotType = slotType; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
+
+    public BigDecimal getHourlyRate() { return hourlyRate; }
+    public void setHourlyRate(BigDecimal hourlyRate) { this.hourlyRate = hourlyRate; }
+
+    public Facility getFacility() { return facility; }
+    public void setFacility(Facility facility) { this.facility = facility; }
 }
