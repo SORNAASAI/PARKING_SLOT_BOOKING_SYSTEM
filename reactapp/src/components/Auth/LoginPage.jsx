@@ -56,7 +56,7 @@ const Login = ({ onLogin }) => { // optional onLogin callback to lift state
 };
 
 export default Login;*/
-/*perfect import React, { useState } from "react";
+/* perfect import React, { useState } from "react";
 import { Container, Paper, Typography, TextField, Button } from "@mui/material";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -132,8 +132,9 @@ const Login = ({ onLogin }) => {
   );
 };
 
-export default Login;
-*/
+export default Login;*/
+
+//above perfect
 
 import React, { useState } from "react";
 import { Container, Paper, Typography, TextField, Button } from "@mui/material";
@@ -148,7 +149,6 @@ const Login = ({ onLogin }) => {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  // 🔹 Simple validation
   const validate = () => {
     let tempErrors = {};
 
@@ -169,21 +169,27 @@ const Login = ({ onLogin }) => {
   };
 
   const handleSubmit = async () => {
-    if (!validate()) return; // ❌ Stop if form invalid
+    if (!validate()) return;
 
     try {
       const res = await axios.post("http://localhost:8080/api/user/login", form);
       const user = res.data;
-
+console.log(" Backend response:", user);
       alert("Login successful!");
+
+      // ✅ Store full user and userId separately
       localStorage.setItem("user", JSON.stringify(user));
+      if (user.id) {
+        localStorage.setItem("userId", user.id);  // store userId separately
+      }
+
       if (onLogin) onLogin(user);
 
       // ✅ Navigate based on role
       if (user.role === "ADMIN") {
         navigate("/admin");
       } else if (user.role === "USER") {
-       navigate("/user");
+        navigate("/user");
       } else if (user.role === "FACILITY_MANAGER") {
         navigate("/facility");
       } else {
@@ -198,7 +204,7 @@ const Login = ({ onLogin }) => {
   return (
     <Container maxWidth="sm">
       <Paper sx={{ padding: 4, marginTop: 20, backgroundColor: "#f1e7c4ff" }}>
-        <Typography variant="h5" gutterBottom >
+        <Typography variant="h5" gutterBottom>
           Login
         </Typography>
         <TextField
@@ -236,3 +242,4 @@ const Login = ({ onLogin }) => {
 };
 
 export default Login;
+

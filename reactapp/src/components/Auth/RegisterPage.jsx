@@ -1,112 +1,4 @@
-/*import React, { useState } from "react";
-import { Container, Paper, Typography, TextField, Button, MenuItem } from "@mui/material";
-import axios from "axios";
 
-const RegisterPage = () => {
-  const [formData, setFormData] = useState({
-    username: "",
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    password: "",
-    role: "USER" // default role
-  });
-
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const handleRegister = async () => {
-    try {
-      await axios.post("http://localhost:8080/api/user/register", formData);
-      alert("Registration successful");
-      window.location.href = "/login";
-    } catch (err) {
-      console.error(err);
-      alert(err.response?.data?.message || "Registration failed");
-    }
-  };
-
-  return (
-    <Container maxWidth="sm">
-      <Paper sx={{ padding: 4, marginTop: 8 ,backgroundColor: "#f1e7c4ff"}}>
-        <Typography variant="h5" gutterBottom>Register</Typography>
-
-        <TextField
-          label="Username"
-          name="username"
-          fullWidth
-          margin="normal"
-          value={formData.username}
-          onChange={handleChange}
-        />
-        <TextField
-          label="First Name"
-          name="firstName"
-          fullWidth
-          margin="normal"
-          value={formData.firstName}
-          onChange={handleChange}
-        />
-        <TextField
-          label="Last Name"
-          name="lastName"
-          fullWidth
-          margin="normal"
-          value={formData.lastName}
-          onChange={handleChange}
-        />
-        <TextField
-          label="Email"
-          name="email"
-          fullWidth
-          margin="normal"
-          value={formData.email}
-          onChange={handleChange}
-        />
-        <TextField
-          label="Phone"
-          name="phone"
-          fullWidth
-          margin="normal"
-          value={formData.phone}
-          onChange={handleChange}
-        />
-        <TextField
-          label="Password"
-          type="password"
-          name="password"
-          fullWidth
-          margin="normal"
-          value={formData.password}
-          onChange={handleChange}
-        />
-
-        <TextField
-          select
-          label="Role"
-          name="role"
-          fullWidth
-          margin="normal"
-          value={formData.role}
-          onChange={handleChange}
-        >
-          <MenuItem value="USER">User</MenuItem>
-          <MenuItem value="FACILITY_MANAGER">Facility Manager</MenuItem>
-           <MenuItem value="ADMIN">Admin</MenuItem>
-        </TextField>
-
-        <Button variant="contained" fullWidth  sx={{ mt: 2 ,backgroundColor: "#004030", borderColor: "#DCD0A8", color: "white"}} onClick={handleRegister}>
-          Register
-        </Button>
-        <Button variant="text" fullWidth sx={{ mt: 1 ,color:"#004030" }} href="/login">
-          Already have an account? Login
-        </Button>
-      </Paper>
-    </Container>
-  );
-};
-
-export default RegisterPage;*/
 
 import React, { useState } from "react";
 import { Container, Paper, Typography, TextField, Button, MenuItem } from "@mui/material";
@@ -264,7 +156,7 @@ const RegisterPage = () => {
         >
           <MenuItem value="USER">User</MenuItem>
           <MenuItem value="FACILITY_MANAGER">Facility Manager</MenuItem>
-          <MenuItem value="ADMIN">Admin</MenuItem>
+          
         </TextField>
 
         <Button

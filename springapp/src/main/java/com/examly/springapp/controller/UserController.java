@@ -49,11 +49,10 @@ public String resetPassword(@RequestBody Map<String, String> payload) {
 */
 package com.examly.springapp.controller;
 
-import com.examly.springapp.model.NotificationSettings;
 import com.examly.springapp.model.User;
-import com.examly.springapp.repository.NotificationSettingsRepository;
+
 import com.examly.springapp.repository.UserRepository;
-import com.examly.springapp.service.NotificationSettingsService;
+
 import com.examly.springapp.service.UserService;
 
 import lombok.RequiredArgsConstructor;
@@ -65,6 +64,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -74,7 +74,7 @@ public class UserController {
 
     private final UserRepository userRepository;
     private UserService userService;
-private final NotificationSettingsService notificationSettingsService;
+private PasswordEncoder passwordEncoder;
     /**
      * Get all users
      */
@@ -148,15 +148,14 @@ public List<User> searchUsers(@RequestParam(required = false) String role,
         return userRepository.findAll();
     }
 }
-@PutMapping("/user/{id}/password")
+/* old @PutMapping("/user/{id}/password")
     public ResponseEntity<String> changePassword(@PathVariable Long id, @RequestBody Map<String, String> payload) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         String oldPassword = payload.get("oldPassword");
         String newPassword = payload.get("newPassword");
-
-        // TODO: validate oldPassword against stored (with password encoder)
+        
         if (!user.getPassword().equals(oldPassword)) {
             return ResponseEntity.badRequest().body("Old password is incorrect");
         }
@@ -166,8 +165,31 @@ public List<User> searchUsers(@RequestParam(required = false) String role,
 
         return ResponseEntity.ok("Password updated successfully");
     }
+*/
+@PutMapping("/user/{id}/password")
+public ResponseEntity<String> changePassword(@PathVariable Long id, @RequestBody Map<String, String> payload) {
+    User user = userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
-    // 🚀 NEW: Deactivate account
+    String oldPassword = payload.get("oldPassword");
+    String newPassword = payload.get("newPassword");
+
+    // Debugging logs
+    System.out.println("Entered Old Password: " + oldPassword);
+    System.out.println("Stored Hashed Password: " + user.getPassword());
+    System.out.println("Matches? " + passwordEncoder.matches(oldPassword, user.getPassword()));
+
+    if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+        return ResponseEntity.badRequest().body("Old password is incorrect");
+    }
+
+    user.setPassword(passwordEncoder.encode(newPassword));
+    userRepository.save(user);
+
+    return ResponseEntity.ok("Password updated successfully");
+}
+
+   // 🚀 NEW: Deactivate account
     @PutMapping("/user/{id}/deactivate")
     public ResponseEntity<String> deactivateUser(@PathVariable Long id) {
         User user = userRepository.findById(id)
@@ -180,22 +202,4 @@ public List<User> searchUsers(@RequestParam(required = false) String role,
     }
 
     
-public NotificationSettings getNotifications(@PathVariable Long id) {
-    return notificationSettingsService.getSettings(id);
-}
-
-@PutMapping("/users/{id}/notifications")
-public NotificationSettings updateNotifications(@PathVariable Long id,
-                                                @RequestBody NotificationSettings settings) {
-    return notificationSettingsService.updateSettings(id, settings);
-}
-@GetMapping
-    public Page<User> getUsers(
-            @RequestParam(required = false) String search,
-            @RequestParam(required = false) String role,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "5") int size
-    ) {
-        return userService.getUsers(search, role, page, size);
-    }
 }

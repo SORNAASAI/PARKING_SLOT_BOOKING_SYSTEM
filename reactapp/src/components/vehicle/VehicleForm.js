@@ -4,8 +4,10 @@ import { TextField, Button, Box } from "@mui/material";
 import { useAuth } from "../../context/AuthContext"; // adjust path as per your project
 
 const VehicleForm = ({ onSuccess }) => {
-  const { user } = useAuth(); // ✅ get logged-in user from context
+  const { user } = useAuth(); 
+  console.log("🚗 Current logged-in user:", user);// ✅ get logged-in user from context
   const userId = user?.id;
+
 
   const [formData, setFormData] = useState({
     licensePlate: "",

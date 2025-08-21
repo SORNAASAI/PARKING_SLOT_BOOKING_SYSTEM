@@ -97,6 +97,8 @@ import LandingPage from "./components/Auth/LandingPage";
 import DashboardLayout from "./components/common/DashboardLayout";
 import ProfilePage from "./components/Auth/Profile/ProfilePage";
 import VehiclePage from "./components/vehicle/VehiclePage";
+import { NotificationProvider } from "./context/NotificationContext";
+ import NotificationList from "./components/notification/NotificationList";
 function App() {
   const { userId } = useAuth();
 
@@ -127,6 +129,7 @@ const facilityLinks = [
     { path: "/admin/settings", label: "Settings" },
   ];
   return (
+    <NotificationProvider userId={userId}>
     <Routes>
       {/* Public Routes */}
       <Route path="/" element={<LandingPage />} />
@@ -184,7 +187,14 @@ const facilityLinks = [
           </DashboardLayout>
         }
       />
-      
+       <Route
+          path="/user/notifications"
+          element={
+            <DashboardLayout links={userLinks}>
+              <NotificationList />
+            </DashboardLayout>
+          }
+        />
       {/* Facility Manager Dashboard Routes */}
 <Route
   path="/facility"
@@ -269,6 +279,7 @@ const facilityLinks = [
       />
 
     </Routes>
+    </NotificationProvider>
   );
 }
 

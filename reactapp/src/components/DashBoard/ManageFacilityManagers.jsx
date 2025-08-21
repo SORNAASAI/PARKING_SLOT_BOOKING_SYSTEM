@@ -60,7 +60,15 @@ const ManageFacilityManagers = () => {
 
   // Edit manager
   const handleEdit = (manager) => {
-    setFormData(manager);
+    setFormData({
+      id: manager.id,   
+      firstName: manager.firstName || "",
+      lastName: manager.lastName || "",
+      email: manager.email || "",
+      phone: manager.phone || "",
+      username: manager.username || "",
+      active: manager.active ?? true,
+    });
     setEditingId(manager.id);
   };
 
@@ -155,6 +163,7 @@ const ManageFacilityManagers = () => {
               <td className="p-2 border">{m.active ? "Yes" : "No"}</td>
               <td className="p-2 border space-x-2">
                 <button
+                type="button"
                   onClick={() => handleEdit(m)}
                   
                 >
@@ -162,7 +171,7 @@ const ManageFacilityManagers = () => {
                 </button>
                 <button
                   onClick={() => handleDelete(m.id)}
-                  
+                  type="button"
                 >
                   Delete
                 </button>

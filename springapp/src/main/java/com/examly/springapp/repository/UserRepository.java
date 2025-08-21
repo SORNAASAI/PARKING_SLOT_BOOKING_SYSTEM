@@ -36,4 +36,5 @@ boolean existsByEmail(String email);
     );
     Page<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName, Pageable pageable);
     Page<User> findByRole(String role, Pageable pageable);
+    boolean existsByRole(String role);
 }

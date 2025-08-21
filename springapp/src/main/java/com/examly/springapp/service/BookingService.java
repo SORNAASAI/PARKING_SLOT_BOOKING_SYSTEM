@@ -110,7 +110,8 @@ public class BookingService {
 
     @Autowired
     private ParkingSlotRepository slotRepo;
-
+@Autowired
+private NotificationService notificationService;
     // ✅ Create booking (returns entity because we need to persist it)
     public Booking createBooking(Long userId, Long slotId, Booking booking) {
         User user = userRepo.findById(userId)
@@ -131,7 +132,15 @@ public class BookingService {
 
         slot.setAvailable(false);
         slotRepo.save(slot);
+Booking savedBooking = bookingRepo.save(booking);
 
+        // ✅ Send notification
+        notificationService.sendNotification(
+                user.getId(),
+                "Your booking #" + savedBooking.getBookingId() + " is confirmed.",
+                "BOOKING",
+                savedBooking.getBookingId()
+        );
         return bookingRepo.save(booking);
     }
 
@@ -171,7 +180,12 @@ public class BookingService {
         ParkingSlot slot = booking.getSlot();
         slot.setAvailable(true);
         slotRepo.save(slot);
-
+ notificationService.sendNotification(
+                booking.getUser().getId(),
+                "Your booking #" + booking.getBookingId() + " has been cancelled.",
+                "BOOKING",
+                bookingId
+        );
         return "Booking cancelled successfully";
     }
 
@@ -221,4 +235,5 @@ public class BookingService {
         Booking saved = bookingRepo.save(existing);
         return toDTO(saved);
     }
+    
 }

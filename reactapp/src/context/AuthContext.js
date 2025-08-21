@@ -225,7 +225,7 @@ export const AuthProvider = ({ children }) => {
 
 export const useAuth = () => useContext(AuthContext);
 */
-import { createContext, useContext, useState } from "react";
+ import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
@@ -238,10 +238,11 @@ export const AuthProvider = ({ children }) => {
   // Whenever we set user, normalize id (some APIs return "id", some "userId")
   const login = (userData) => {
     const normalizedUser = {
+      ...userData, 
       id: userData.id || userData.userId, // ✅ ensures we always have user.id
       username: userData.username,
       email: userData.email,
-      ...userData, // keep other fields if needed
+      // keep other fields if needed
     };
 
     setUser(normalizedUser);
@@ -261,3 +262,4 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
+

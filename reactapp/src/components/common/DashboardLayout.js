@@ -8,9 +8,11 @@ import {
   List,
   ListItem,
   ListItemText,
-  Box,Container
+  Box,
+  Button,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import LogoutIcon from "@mui/icons-material/Logout";
 import { useNavigate } from "react-router-dom";
 
 const DashboardLayout = ({ links, children }) => {
@@ -21,13 +23,30 @@ const DashboardLayout = ({ links, children }) => {
     setOpen(!open);
   };
 
+  // ✅ Logout Function
+  const handleLogout = () => {
+    localStorage.removeItem("token"); // clear token
+    localStorage.removeItem("user");  // clear user data
+    navigate("/login");               // redirect to login page
+  };
+
   const drawerWidth = 240;
 
   return (
     <Box sx={{ display: "flex" }}>
-      
-      <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
-        <Toolbar sx={{ display: "flex", justifyContent: "space-between" ,backgroundColor:"#004030" }}>
+     
+      <AppBar
+        position="fixed"
+        sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
+      >
+        <Toolbar
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            backgroundColor: "#004030",
+          }}
+        >
+          
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <IconButton
               color="inherit"
@@ -42,10 +61,19 @@ const DashboardLayout = ({ links, children }) => {
               Parking Slot Booking System
             </Typography>
           </Box>
+
+          
+          <Button
+            color="inherit"
+            startIcon={<LogoutIcon />}
+            onClick={handleLogout}
+            sx={{ textTransform: "none", fontWeight: "bold" }}
+          >
+            Logout
+          </Button>
         </Toolbar>
       </AppBar>
 
-      
 
       <Drawer
         variant="temporary"
@@ -63,7 +91,7 @@ const DashboardLayout = ({ links, children }) => {
                 key={link.path}
                 onClick={() => {
                   navigate(link.path);
-                  setOpen(false); // Close drawer on click
+                  setOpen(false);
                 }}
               >
                 <ListItemText primary={link.label} />
@@ -73,17 +101,19 @@ const DashboardLayout = ({ links, children }) => {
         </Box>
       </Drawer>
 
-     
+
       <Box
         component="main"
-        sx={{ flexGrow: 1, p: 3, mt: 8, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+        sx={{
+          flexGrow: 1,
+          p: 3,
+          mt: 8,
+          width: { sm: `calc(100% - ${drawerWidth}px)` },
+        }}
       >
         {children}
       </Box>
-      
-         
     </Box>
-    
   );
 };
 
@@ -104,6 +134,9 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useNavigate } from "react-router-dom";
+
+// 👇 Import NotificationBell
+import NotificationBell from "../notification/NotificationBell";
 
 const DashboardLayout = ({ links, children }) => {
   const [open, setOpen] = useState(false);
@@ -152,15 +185,20 @@ const DashboardLayout = ({ links, children }) => {
             </Typography>
           </Box>
 
-          {/* Right Side - Logout */}
-          <Button
-            color="inherit"
-            startIcon={<LogoutIcon />}
-            onClick={handleLogout}
-            sx={{ textTransform: "none", fontWeight: "bold" }}
-          >
-            Logout
-          </Button>
+          {/* Right Side - Notifications + Logout */}
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            {/* 👇 Notification Bell */}
+            <NotificationBell />
+
+            <Button
+              color="inherit"
+              startIcon={<LogoutIcon />}
+              onClick={handleLogout}
+              sx={{ textTransform: "none", fontWeight: "bold" }}
+            >
+              Logout
+            </Button>
+          </Box>
         </Toolbar>
       </AppBar>
 
@@ -208,4 +246,5 @@ const DashboardLayout = ({ links, children }) => {
 };
 
 export default DashboardLayout;
+
 
