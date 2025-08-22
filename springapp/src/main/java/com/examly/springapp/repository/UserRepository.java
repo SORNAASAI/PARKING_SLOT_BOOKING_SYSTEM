@@ -31,6 +31,7 @@ boolean existsByEmail(String email);
   Optional<User> findByUsername(String username);
   List<User> findByRole(String role);
   
+
     List<User> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
         String firstName, String lastName, String email
     );

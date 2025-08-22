@@ -1,45 +1,8 @@
-/*package com.examly.springapp.controller;
 
-import com.examly.springapp.model.User;
-import com.examly.springapp.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+/* without package com.examly.springapp.controller;
 
-import java.util.List;
-
-@RestController
-@RequestMapping("/api/user")
-//@CrossOrigin(origins = "http://localhost:3000") // Allow React frontend
-public class AuthController {
-
-    @Autowired
-    private UserRepository userRepository;
-
-    // Register a new user
-    @PostMapping("/register")
-    public User registerUser(@RequestBody User user) {
-        return userRepository.save(user);
-    }
-
-    // Get all users (optional, e.g., admin view)
-    @GetMapping("/all")
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-    // Simple login check (no password hashing, no JWT)
-    @PostMapping("/login")
-    public User loginUser(@RequestBody User loginRequest) {
-        return userRepository.findAll().stream()
-                .filter(u -> u.getEmail().equals(loginRequest.getEmail()) &&
-                             u.getPassword().equals(loginRequest.getPassword()))
-                .findFirst()
-                .orElse(null);
-    }
-}
-*/
-package com.examly.springapp.controller;
-
+import com.examly.springapp.dto.LoginRequest;
+import com.examly.springapp.dto.LoginResponse;
 import com.examly.springapp.dto.RegisterRequest;
 import com.examly.springapp.model.User;
 import com.examly.springapp.repository.UserRepository;
@@ -69,12 +32,56 @@ private UserRepository userRepository;
     }
 
     // ✅ Login also goes via AuthService
-    @PostMapping("/login")
+   /*  @PostMapping("/login")
     public Map<String, Object> loginUser(@RequestBody Map<String, String> loginRequest) {
         String email = loginRequest.get("email");
         String password = loginRequest.get("password");
         System.out.println("Login attempt: email=" + email + ", password=" + password);
         return authService.login(email, password);
         
+    }*/
+/*  @PostMapping("/login")
+    public LoginResponse loginUser(@RequestBody LoginRequest loginRequest) {
+        return authService.login(loginRequest.getEmail(), loginRequest.getPassword());
+    }
+}
+*/
+package com.examly.springapp.controller;
+
+import com.examly.springapp.dto.LoginRequest;
+import com.examly.springapp.dto.LoginResponse;
+import com.examly.springapp.dto.RegisterRequest;
+import com.examly.springapp.model.User;
+import com.examly.springapp.repository.UserRepository;
+import com.examly.springapp.service.AuthService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/user")
+public class AuthController {
+
+    @Autowired
+    private AuthService authService;
+@Autowired
+private UserRepository userRepository;
+    // ✅ Use AuthService to hash password before saving
+    @PostMapping("/register")
+    public Map<String, Object> registerUser(@RequestBody RegisterRequest request) {
+        return authService.register(request);
+    }
+  @GetMapping("/all")
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    
+    
+ @PostMapping("/login")
+    public LoginResponse loginUser(@RequestBody LoginRequest loginRequest) {
+        return authService.login(loginRequest.getEmail(), loginRequest.getPassword());
     }
 }

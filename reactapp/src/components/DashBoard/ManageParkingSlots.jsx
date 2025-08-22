@@ -509,7 +509,7 @@ const ManageParkingSlots = () => {
 
 export default ManageParkingSlots;
 */
- import React, { useState, useEffect } from "react";
+/* without  import React, { useState, useEffect } from "react";
 import {
   Container,
   Paper,
@@ -755,4 +755,240 @@ const ManageParkingSlots = () => {
 };
 
 export default ManageParkingSlots;
+*/
+import React, { useState, useEffect } from "react";
+import {
+  Container,
+  Paper,
+  Typography,
+  TextField,
+  Button,
+  MenuItem,
+  Select,
+  InputLabel,
+  FormControl,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  FormControlLabel,
+  Checkbox
+} from "@mui/material";
+import axios from "axios";
 
+const ManageParkingSlots = () => {
+  const [slots, setSlots] = useState([]);
+  const [facilities, setFacilities] = useState([]);
+  const [formData, setFormData] = useState({
+    slotNumber: "",
+    available: true,
+    facilityId: "",
+    location: "",
+    hourlyRate: ""
+  });
+  const [showAvailableOnly, setShowAvailableOnly] = useState(false);
+
+  const userRole = "ADMIN"; // or "MANAGER"
+  const userFacilityId = null; // if manager, put facility id
+
+  // 🔑 Get user object and token from localStorage
+  const storedUser = localStorage.getItem("user")
+    ? JSON.parse(localStorage.getItem("user"))
+    : null;
+  const token = storedUser?.token;
+  const authHeader = token ? { Authorization: `Bearer ${token}` } : {};
+
+  // Fetch facilities
+  useEffect(() => {
+    const fetchFacilities = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:8080/api/facilities",
+          { headers: authHeader }
+        );
+        setFacilities(res.data);
+      } catch (err) {
+        console.error("Error fetching facilities:", err.response?.data || err);
+      }
+    };
+    fetchFacilities();
+  }, [token]);
+
+  // Fetch slots
+  const fetchSlots = async () => {
+    try {
+      const url = "http://localhost:8080/api/slots/facility";
+      if (userRole === "ADMIN") {
+        const allSlots = [];
+        for (const f of facilities) {
+          const res = await axios.get(
+            `${url}/${f.facilityId}?userRole=${userRole}`,
+            { headers: authHeader }
+          );
+          allSlots.push(...res.data);
+        }
+        setSlots(allSlots);
+      } else if (userFacilityId) {
+        const res = await axios.get(
+          `${url}/${userFacilityId}?userRole=${userRole}&userFacilityId=${userFacilityId}`,
+          { headers: authHeader }
+        );
+        setSlots(res.data);
+      }
+    } catch (err) {
+      console.error("Error fetching slots:", err.response?.data || err);
+    }
+  };
+
+  useEffect(() => {
+    if (facilities.length > 0) fetchSlots();
+  }, [facilities]);
+
+  // Save slot
+  const handleSave = async () => {
+    if (!formData.facilityId) {
+      alert("Please select a facility");
+      return;
+    }
+
+    const slotData = {
+      slotNumber: formData.slotNumber,
+      available: formData.available,
+      facilityId: formData.facilityId,
+      location: formData.location,
+      hourlyRate: parseFloat(formData.hourlyRate)
+    };
+
+    try {
+      await axios.post(
+        "http://localhost:8080/api/slots?userRole=" + userRole +
+        (userFacilityId ? `&userFacilityId=${userFacilityId}` : ""),
+        slotData,
+        { headers: authHeader }
+      );
+      alert("Slot saved successfully!");
+      setFormData({ slotNumber: "", available: true, facilityId: "", location: "", hourlyRate: "" });
+      fetchSlots();
+    } catch (err) {
+      console.error("Error saving slot:", err.response?.data || err);
+      alert("Failed to save slot: " + (err.response?.data?.message || "Error"));
+    }
+  };
+
+  // Filtered slots
+  const filteredSlots = showAvailableOnly
+    ? slots.filter(slot => slot.available)
+    : slots;
+
+  return (
+    <Container maxWidth="md">
+      <Paper sx={{ padding: 4, marginTop: 4 }}>
+        <Typography variant="h5" gutterBottom>
+          Manage Parking Slots
+        </Typography>
+
+        <TextField
+          label="Slot Number"
+          fullWidth
+          margin="normal"
+          value={formData.slotNumber}
+          onChange={(e) =>
+            setFormData({ ...formData, slotNumber: e.target.value })
+          }
+        />
+
+        <TextField
+          label="Location"
+          fullWidth
+          margin="normal"
+          value={formData.location}
+          onChange={(e) =>
+            setFormData({ ...formData, location: e.target.value })
+          }
+        />
+
+        <TextField
+          label="Hourly Rate"
+          type="number"
+          fullWidth
+          margin="normal"
+          value={formData.hourlyRate}
+          onChange={(e) =>
+            setFormData({ ...formData, hourlyRate: e.target.value })
+          }
+        />
+
+        <FormControl fullWidth margin="normal">
+          <InputLabel id="facility-label">Facility</InputLabel>
+          <Select
+            labelId="facility-label"
+            value={formData.facilityId}
+            label="Facility"
+            onChange={(e) =>
+              setFormData({ ...formData, facilityId: e.target.value })
+            }
+          >
+            {facilities.map((f) => (
+              <MenuItem key={f.facilityId} value={f.facilityId}>
+                {f.name} ({f.location})
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+
+        <Button
+          variant="contained"
+          color="primary"
+          fullWidth
+          onClick={handleSave}
+          sx={{ mt: 2, backgroundColor: "#004030", borderColor: "#DCD0A8", color: "white" }}
+        >
+          Save Slot
+        </Button>
+      </Paper>
+
+      <Paper sx={{ padding: 4, marginTop: 4 }}>
+        <Typography variant="h6" gutterBottom>
+          Existing Slots
+        </Typography>
+
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={showAvailableOnly}
+              onChange={(e) => setShowAvailableOnly(e.target.checked)}
+            />
+          }
+          label="Show only available slots"
+        />
+
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>Slot Number</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell>Facility ID</TableCell>
+              <TableCell>Location</TableCell>
+              <TableCell>Hourly Rate</TableCell>
+            </TableRow>
+          </TableHead>
+
+          <TableBody>
+            {filteredSlots.map((slot) => (
+              <TableRow key={slot.id}>
+                <TableCell>{slot.slotNumber}</TableCell>
+                <TableCell>{slot.available ? "AVAILABLE" : "BOOKED"}</TableCell>
+                <TableCell>{slot.facilityId}</TableCell>
+                <TableCell>{slot.location}</TableCell>
+                <TableCell>{slot.hourlyRate}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Paper>
+    </Container>
+  );
+};
+
+export default ManageParkingSlots;
