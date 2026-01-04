@@ -264,23 +264,22 @@ import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 const AdminDashboard = () => {
   const navigate = useNavigate();
 
-  // Sidebar links
+  
   const links = [
     { path: "/admin/user", label: "Manage Users" },
     { path: "/admin/manage-facilities", label: "Manage Facilities" },
     { path: "/admin/facility-managers", label: "Manage Facility Managers" },
     { path: "/admin/manage-slots", label: "Manage Slots" },
-    { path: "/admin/system-reports", label: "System Reports" },
-    { path: "/admin/settings", label: "Settings" },
+    
   ];
 
-  // Navigation cards
+ 
   const cards = [
     { label: "Manage Users", path: "/admin/user", icon: <PeopleIcon fontSize="large" />, color: "#1a614eff" },
     { label: "Manage Facilities", path: "/admin/manage-facilities", icon: <ApartmentIcon fontSize="large" />, color: "#1a614eff" },
     { label: "Manage Facility Managers", path: "/admin/facility-managers", icon: <ManageAccountsIcon fontSize="large" />, color: "#1a614eff"},
     { label: "Manage Parking Slots", path: "/admin/manage-slots", icon: <LocalParkingIcon fontSize="large" />, color:"#1a614eff" },
-    { label: "View Reports", path: "/admin/system-reports", icon: <AssessmentIcon fontSize="large" />, color:"#1a614eff" },
+    
   ];
 
   return (
@@ -297,7 +296,7 @@ const AdminDashboard = () => {
     background: "linear-gradient(135deg, #b6a467 0%, #f0e5b6 100%)",
   }}
 >
-        {/* Left Side - Image */}
+        
         <Box
           component="img"
           src="https://www.pngmart.com/files/21/Admin-Profile-PNG-Isolated-Photo.png"
@@ -312,7 +311,7 @@ const AdminDashboard = () => {
           }}
         />
 
-        {/* Right Side - Text */}
+      
         <Box sx={{ flex: 1, textAlign: "left" }}>
           <Typography variant="h3" sx={{ fontWeight: "bold", color: "#004030" }}>
             Welcome Admin 
@@ -334,10 +333,10 @@ const AdminDashboard = () => {
 >
      <Grid
   container
-  spacing={4} // spacing between grid items
+  spacing={4} 
   sx={{
     mb: 5,
-    justifyContent: "center", // center align all cards
+    justifyContent: "center", 
   }}
 >
   {cards.map((card) => (
@@ -348,7 +347,7 @@ const AdminDashboard = () => {
           textAlign: "center",
           py: 5,
           px: 3,
-          m: 2, // adds margin around each card
+          m: 2,
          
           background:  "#004030" ,
           color: "#fff",

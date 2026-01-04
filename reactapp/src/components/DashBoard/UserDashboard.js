@@ -246,7 +246,7 @@ const UserDashboard = () => {
     { path: "/user/vehicles", label: "My Vehicles" },
     {path:"/user/vehiclesform",label:"Vehicle Form"},
     { path: "/user/notifications", label: "Notifications" },
-    { path: "/user/payment", label: "Payments" },
+    //{ path: "/user/payment", label: "Payments" },
   ];
 
   const cards = [
@@ -254,9 +254,8 @@ const UserDashboard = () => {
     { label: "My Bookings", path: "/user/my-bookings", icon: <ReceiptLongIcon fontSize="large" />, color: "#1a614eff"},
     { label: "My Vehicles", path: "/user/vehicles", icon: <DirectionsCarIcon fontSize="large" />, color: "#1a614eff"},
     { label: "Vehicle Form", path: "/user/vehiclesform", icon: <DirectionsCarIcon fontSize="large" />, color: "#1a614eff"},
-
     { label: "Notifications", path: "/user/notifications", icon: <NotificationsActiveIcon fontSize="large" />, color: "#1a614eff" },
-    { label: "Payments", path: "/user/payment", icon: <PaymentIcon fontSize="large" />, color: "#1a614eff" },
+    //{ label: "Payments", path: "/user/payment", icon: <PaymentIcon fontSize="large" />, color: "#1a614eff" },
     { label: "Profile Settings", path: "/user/profile", icon: <ManageAccountsIcon fontSize="large" />, color:"#1a614eff"},
   ];
 

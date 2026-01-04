@@ -90,7 +90,7 @@ const LandingPage = () => {
             <Button
               style={{ backgroundColor: "#DCD0A8", borderColor: "#DCD0A8", color: "#004030" }}
               size="lg"
-              href="/signup"
+              href="/register"
               className="me-3"
             >
               Get Started

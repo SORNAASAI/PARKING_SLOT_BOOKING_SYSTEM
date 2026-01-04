@@ -336,7 +336,7 @@ const ManageFacilityManagers = () => {
         />
         <button
           type="submit"
-          className="bg-green-700 text-white p-2 mt-2"
+         
         >
           {editingId ? "Update Manager" : "Add Manager"}
         </button>

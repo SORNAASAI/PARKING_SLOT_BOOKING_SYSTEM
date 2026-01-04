@@ -99,6 +99,7 @@ import ProfilePage from "./components/Auth/Profile/ProfilePage";
 import VehiclePage from "./components/vehicle/VehiclePage";
 import { NotificationProvider } from "./context/NotificationContext";
  import NotificationList from "./components/notification/NotificationList";
+import MyPayment from "./components/payment/MyPayment";
 function App() {
   const { userId } = useAuth();
 
@@ -110,14 +111,14 @@ function App() {
     { path: "/user/vehicles", label: "My Vehicles" },
     {path:"/user/vehiclesform",label:"Vehicle Form"},
     { path: "/user/notifications", label: "Notifications" },
-    { path: "/user/payment", label: "Payments" },
+    
   ];
 const facilityLinks = [
   { path: "/facility/manage-facilitiesfm", label: "Manage Facilities" },
   { path: "/facility/manage-slotsfm", label: "Manage Parking Slots" },
   { path: "/facility/view-bookings", label: "View All Bookings" },
-  { path: "/facility/reports", label: "Reports & Analytics" },
-  { path: "/facility/profile", label: "Profile" },
+ 
+  { path: "/facility/notifications", label: "Notifications" },
 ];
 
       const adminLinks = [
@@ -125,8 +126,7 @@ const facilityLinks = [
     { path: "/admin/manage-facilities", label: "Manage Facilities" },
     { path: "/admin/facility-managers", label: "Manage Facility Managers" },
     { path: "/admin/manage-slots", label: "Manage Slots" },
-    { path: "/admin/system-reports", label: "System Reports" },
-    { path: "/admin/settings", label: "Settings" },
+    
   ];
   return (
     <NotificationProvider userId={userId}>
@@ -195,6 +195,14 @@ const facilityLinks = [
             </DashboardLayout>
           }
         />
+        {/*} <Route
+          path="/user/payment"
+          element={
+            <DashboardLayout links={userLinks}>
+              <MyPayment />
+            </DashboardLayout>
+          }
+        />
       {/* Facility Manager Dashboard Routes */}
 <Route
   path="/facility"
@@ -212,14 +220,7 @@ const facilityLinks = [
     </DashboardLayout>
   }
 />
-<Route
-  path="/facility/profile"
-  element={
-    <DashboardLayout links={facilityLinks}>
-      <ProfilePage />
-    </DashboardLayout>
-  }
-/>
+
 <Route
   path="/facility/manage-facilitiesfm"
   element={
@@ -236,7 +237,14 @@ const facilityLinks = [
     </DashboardLayout>
   }
 />
-
+<Route
+  path="/facility/notifications"
+  element={
+     <DashboardLayout links={userLinks}>
+            <NotificationList  />
+          </DashboardLayout>
+  }
+/>
  <Route
         path="/admin"
         element={

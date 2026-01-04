@@ -80,8 +80,8 @@ const FacilityManagerDashboard = () => {
     { label: "Manage Facilities", path: "/facility/manage-facilitiesfm" },
     { label: "Manage Parking Slots", path: "/facility/manage-slotsfm" },
     { label: "View All Bookings", path: "/facility/view-bookings" },
-    { label: "Reports & Analytics", path: "/facility/reports" },
-    { label: "Profile Settings", path: "/facility/profile" },
+   
+    { label: "Notification", path: "/facility/notifications" },
   ];
 
   return (

@@ -261,13 +261,13 @@ const FacilityPage = () => {
               <td className="p-2 border">
                 <button
                   onClick={() => handleEdit(facility)}
-                  className="mr-2 bg-blue-600 text-white p-1 rounded"
+                  
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => handleDelete(facility.facilityId)}
-                  className="bg-red-600 text-white p-1 rounded"
+                  
                 >
                   Delete
                 </button>
@@ -304,6 +304,7 @@ const FacilityPage = () => {
           required
         />
         <textarea
+        type="text"
           name="description"
           placeholder="Description"
           value={formData.description}
@@ -312,7 +313,7 @@ const FacilityPage = () => {
         />
         <button
           type="submit"
-          className="bg-green-700 text-white p-2 rounded"
+          
         >
           {editingFacility ? "Update" : "Save"}
         </button>

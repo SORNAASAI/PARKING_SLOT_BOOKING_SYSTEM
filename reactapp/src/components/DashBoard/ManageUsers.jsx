@@ -313,7 +313,7 @@ const ManageUsers = () => {
 
       <Paper sx={{ p: 3, mb: 4, display: "flex", gap: 2, alignItems: "center" }}>
         <TextField
-          label="Search by Name/Email"
+          label="Search by Email"
           variant="outlined"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
